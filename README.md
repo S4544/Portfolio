@@ -4,7 +4,7 @@ A responsive, interactive portfolio for Swapnil Kharabe, Software Developer and 
 
 ## Live website
 
-https://portfolio-nine-virid-33.vercel.app/
+https://portfolio-s4544s-projects.vercel.app/
 
 ## What is included
 
@@ -29,8 +29,8 @@ Open index.html in a browser, or run a local static server from this folder. No 
 
 This repository is connected to Vercel. Pushes to `main` are automatically deployed by the linked Vercel project.
 
-- **Production:** https://portfolio-nine-virid-33.vercel.app/
-- **Résumé:** https://portfolio-nine-virid-33.vercel.app/resume.html
+- **Production:** https://portfolio-s4544s-projects.vercel.app/
+- **Résumé:** https://portfolio-s4544s-projects.vercel.app/resume.html
 - **Deployment project:** https://vercel.com/s4544s-projects/portfolio
 
 ## Project links
