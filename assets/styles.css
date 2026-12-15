@@ -51,3 +51,15 @@
 /* Project screenshot alt labels sit above the captured image. */
 .project-visual .art-label{z-index:2;}
 .nearbites-screenshot[hidden]{display:none!important;}
+
+/* Accessible project case-study modal sections */
+.dialog-section{margin:20px 0;}
+.dialog-section-label{display:block;font:9px var(--mono);letter-spacing:1px;color:var(--soft);margin-bottom:9px;}
+.dialog-section ul{padding-left:18px;margin:0;display:grid;gap:8px;}
+.dialog-section li{color:var(--muted);font-size:12px;line-height:1.65;}
+.dialog-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);}
+.dialog-screenshots{display:grid;gap:12px;margin-top:18px;}
+.dialog-screenshots[hidden]{display:none;}
+.dialog-screenshots img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;border:1px solid var(--line);background:var(--surface-2);}
+.project-dialog[open]{max-height:min(86vh,860px);overflow:auto;}
+.project-dialog:focus{outline:none;}

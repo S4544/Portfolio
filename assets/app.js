@@ -17,16 +17,127 @@ if("IntersectionObserver" in window){const obs=new IntersectionObserver(entries=
 window.addEventListener("scroll",()=>{const max=document.documentElement.scrollHeight-window.innerHeight;$("#readingProgress").style.width=(max>0?window.scrollY/max*100:0)+"%";},{passive:true});
 
 const projectData={
-bizflow:{title:"BizFlow",kicker:"CASE STUDY / 01 · BUSINESS SOFTWARE",summary:"A multi-tenant business operations platform that brings service workflows, accountability and financial tracking into one workspace. It is designed around real day-to-day operations for repair, home-service, retail and other small businesses.",contribution:"Product architecture and full-stack implementation across customer management, work orders, Job Passport activity history, MoneyGuard payment and cash tracking, staff permissions, operational alerts, document intake and workflow-focused AI assistance.",focus:"Tenant-aware access control, role-based permissions, PostgreSQL data modelling, exact paise-based money calculations, auditability, evidence handling and testable business rules.",tech:["Next.js","React","TypeScript","Tailwind CSS","Supabase","PostgreSQL","Prisma","Google Gemini"],source:"https://github.com/S4544/Bizflow"},
-spark:{title:"Spark",kicker:"CASE STUDY / 02 · FULL-STACK APPLICATION",summary:"A full-stack social discovery and dating application with account onboarding, nearby profile discovery, matching and conversations. The product combines a responsive React experience with a Node/Express service layer and PostgreSQL data.",contribution:"Built and deployed full-stack product features including email verification, password recovery, GPS-based nearby discovery, admin tools, group chat and installable PWA behaviour.",focus:"Authentication flows, secure input handling, rate limiting, account lockout, photo validation, database integration and deployment troubleshooting.",tech:["React","TypeScript","Node.js","Express","Supabase","PostgreSQL","PWA"],source:"https://github.com/S4544/spark-dating"},
-nearbites:{title:"NearBites",kicker:"CASE STUDY / 03 · ACADEMIC CAPSTONE",summary:"A hyperlocal food and vendor ecosystem for students and local mess operators. The student experience helps people discover nearby vendors, view availability and manage meal-related workflows, supported by a web dashboard for vendors.",contribution:"Worked on the native Java Android student application, including student-side flows and nearby market discovery. Collaborated with a four-member capstone team at Government Polytechnic Pune.",focus:"Android UI workflows, location-aware discovery, REST API integration and coordination between a mobile app, React dashboard and shared backend.",tech:["Java","Android Studio","XML","React","Node.js","Express","Supabase","PostgreSQL"],source:""},
-courseportal:{title:"CoursePortal",kicker:"CASE STUDY / 04 · E-LEARNING WEBSITE",summary:"An online learning portal that presents courses, instructors and student entry points in a single website.",contribution:"Built the website interface and its course discovery and navigation experience.",focus:"Responsive web layout, information hierarchy, navigation and frontend implementation.",tech:["HTML","CSS","JavaScript"],source:"https://github.com/S4544/E-learnplatform"}
+bizflow:{
+ title:"BizFlow",kicker:"CASE STUDY / 01 · BUSINESS SOFTWARE",
+ problem:"Small service businesses often manage customers, work orders, staff activity, job evidence and payments across disconnected tools, making operations and financial accountability difficult to follow.",
+ role:"Product architecture and full-stack implementation across customer management, work orders, Job Passport activity history, MoneyGuard payment and cash tracking, staff permissions, operational alerts and Gemini-assisted workflows.",
+ stack:["Next.js","React","TypeScript","PostgreSQL","Prisma","Supabase","Google Gemini"],
+ keyDecisions:[
+  "Keep the six business workflows within one modular application and a shared tenant-aware data model.",
+  "Enforce organization scoping and role permissions in server-side and database layers.",
+  "Use integer paise for money calculations and require a human to approve AI-assisted changes."
+ ],
+ result:"A multi-tenant SaaS implementation with documented PostgreSQL row-level security and operational modules. // TODO(swapnil): verify current table, policy and test counts before publishing.",
+ outcome:"TODO: add active testers, businesses onboarded or features shipped.",
+ links:{repo:null,live:"https://bizflow-kappa-sable.vercel.app/"},
+ screenshots:[{src:"./assets/bizflow-site.jpg",alt:"BizFlow business operations website with service workflow overview",width:800,height:450}]
+},
+spark:{
+ title:"Spark",kicker:"CASE STUDY / 02 · FULL-STACK APPLICATION",
+ problem:"People looking to meet nearby users need a straightforward way to create a profile, discover others, form mutual matches and continue conversations safely.",
+ role:"Full-stack implementation across onboarding, email verification, password recovery, GPS-based discovery, matching, messaging and supporting admin and safety workflows.",
+ stack:["React","TypeScript","Node.js","Express","PostgreSQL","Supabase"],
+ keyDecisions:[
+  "Build account onboarding and recovery flows around verified email and securely handled credentials.",
+  "Use location-aware discovery and matching to keep the main experience focused on nearby profiles.",
+  "Add rate limits, account lockout and photo validation around sensitive user actions."
+ ],
+ result:"A deployed web application with account, discovery and messaging routes. // TODO(swapnil): verify current production sign-in, matching and chat flows before publishing.",
+ outcome:"TODO: add testers, successful matches or features shipped.",
+ links:{repo:"https://github.com/S4544/spark-dating",live:"https://spark-dating-o2g1eyawa-s4544s-projects.vercel.app/"},
+ screenshots:[{src:"./assets/spark-login.jpg",alt:"Spark dating app sign-in screen",width:320,height:200}]
+},
+nearbites:{
+ title:"NearBites",kicker:"CASE STUDY / 03 · DIPLOMA CAPSTONE · TEAM OF 4",
+ problem:"Students need a simple way to discover nearby messes and food vendors, while local vendors need a clear channel to present their offerings to nearby customers.",
+ role:"Built the native Java Android student application and nearby market discovery as part of a four-member Diploma Computer Engineering capstone team at Government Polytechnic Pune.",
+ stack:["Java","Android","React","Node.js","Express","Supabase"],
+ keyDecisions:[
+  "Keep the student-facing experience native to Android using Java.",
+  "Support configurable nearby discovery with distance filters rather than building a food-delivery workflow.",
+  "Connect the student app to a shared backend alongside a separate React vendor dashboard."
+ ],
+ result:"A four-member academic capstone focused on local food discovery and vendor visibility. // TODO(swapnil): add verified demo, tester or feature counts.",
+ outcome:"TODO: add student testers, vendors onboarded or features shipped.",
+ links:{repo:null,live:null},
+ screenshots:[]
+},
+courseportal:{
+ title:"CoursePortal",kicker:"CASE STUDY / 04 · E-LEARNING WEBSITE",
+ problem:"Learners need a clear starting point for browsing courses and instructor information and reaching the student sign-in experience.",
+ role:"Built the website interface and its course discovery, instructor information and student sign-in navigation.",
+ stack:["HTML","CSS","JavaScript"],
+ keyDecisions:[
+  "Make course discovery the primary entry point from the home page.",
+  "Give instructor information a clear place in the site navigation.",
+  "Keep the implementation lightweight with standard HTML, CSS and JavaScript."
+ ],
+ result:"A live e-learning website with course discovery, instructor information and student sign-in UI. // TODO(swapnil): verify all linked course and sign-in routes.",
+ outcome:"TODO: add courses listed, users/testers or features shipped.",
+ links:{repo:"https://github.com/S4544/E-learnplatform",live:"https://s4544.github.io/E-learnplatform/"},
+ screenshots:[{src:"./assets/courseportal-site.jpg",alt:"CoursePortal e-learning website showing course discovery and instructor information",width:1200,height:760}]
+}
 };
 const dialog=$("#projectDialog");
-function openProject(id){const p=projectData[id];if(!p)return;$("#dialogKicker").textContent=p.kicker;$("#dialogTitle").textContent=p.title;$("#dialogSummary").textContent=p.summary;$("#dialogContribution").textContent=p.contribution;$("#dialogFocus").textContent=p.focus;$("#dialogTech").innerHTML=p.tech.map(x=>"<span>"+safeText(x)+"</span>").join("");const link=$("#dialogSource");if(p.source){link.href=p.source;link.hidden=false;}else{link.hidden=true;}if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");}
-$$(".details-button").forEach(btn=>btn.addEventListener("click",()=>openProject(btn.dataset.project)));
+let lastProjectTrigger=null;
+function addDialogLink(container,label,url){
+  if(!url||!/^https?:\/\//i.test(url))return;
+  const link=document.createElement("a");
+  link.className="button button-outline";
+  link.href=url;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  link.textContent=label+" ↗";
+  container.appendChild(link);
+}
+function openProject(id,trigger){
+  const p=projectData[id];
+  if(!p)return;
+  lastProjectTrigger=trigger||document.activeElement;
+  $("#dialogKicker").textContent=p.kicker;
+  $("#dialogTitle").textContent=p.title;
+  $("#dialogProblem").textContent=p.problem;
+  $("#dialogRole").textContent=p.role;
+  $("#dialogResult").textContent=p.result;
+  $("#dialogDecisions").replaceChildren(...p.keyDecisions.map(item=>{
+    const li=document.createElement("li");li.textContent=item;return li;
+  }));
+  $("#dialogStack").replaceChildren(...p.stack.map(item=>{
+    const tag=document.createElement("span");tag.textContent=item;return tag;
+  }));
+  const links=$("#dialogLinks");
+  links.replaceChildren();
+  addDialogLink(links,"Source code",p.links.repo);
+  addDialogLink(links,"Live project",p.links.live);
+  const shots=$("#dialogScreenshots");
+  shots.replaceChildren();
+  (p.screenshots||[]).forEach(shot=>{
+    const img=document.createElement("img");
+    img.src=shot.src;img.alt=shot.alt;img.width=shot.width||800;img.height=shot.height||450;
+    img.loading="lazy";img.decoding="async";
+    shots.appendChild(img);
+  });
+  shots.hidden=!shots.childElementCount;
+  if(typeof dialog.showModal==="function")dialog.showModal();
+  else dialog.setAttribute("open","");
+  $("#dialogClose").focus();
+}
+$(".details-button").forEach(btn=>btn.addEventListener("click",()=>openProject(btn.dataset.project)));
 $("#dialogClose").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+dialog.addEventListener("cancel",e=>{e.preventDefault();dialog.close();});
+dialog.addEventListener("close",()=>{
+  if(lastProjectTrigger&&lastProjectTrigger.isConnected)lastProjectTrigger.focus();
+  lastProjectTrigger=null;
+});
+dialog.addEventListener("keydown",e=>{
+  if(e.key!=="Tab")return;
+  const items=[...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden&&el.getClientRects().length);
+  if(!items.length){e.preventDefault();$("#dialogClose").focus();return;}
+  const first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
 const projectCards=$$(".project-card"),filterButtons=$$(".filter-button"),projectSearch=$("#projectSearch");
 let activeFilter="all";
 function filterProjects(){const q=projectSearch.value.trim().toLowerCase();let visible=0;projectCards.forEach(card=>{const categories=card.dataset.category.split(" ");const matchesFilter=activeFilter==="all"||categories.includes(activeFilter);const matchesQuery=!q||card.dataset.search.includes(q)||card.textContent.toLowerCase().includes(q);const show=matchesFilter&&matchesQuery;card.hidden=!show;if(show)visible++;});$("#noResults").hidden=visible>0;}
