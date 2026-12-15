@@ -63,7 +63,57 @@ async function loadGithub(){const status=$("#githubStatus");try{const r=await fe
 loadGithub();
 
 $("#copyEmail").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("swapnilkharabe8@gmail.com");toast("Email address copied");}catch(e){window.location.href="mailto:swapnilkharabe8@gmail.com";}});
-$("#contactForm").addEventListener("submit",e=>{e.preventDefault();const name=$("#contactName").value.trim(),email=$("#contactEmail").value.trim(),subject=$("#contactSubject").value,message=$("#contactMessage").value.trim();if(!name||!email||!message){toast("Please complete all required fields");return;}const body="Hi Swapnil,\n\n"+message+"\n\n— "+name+"\n"+email;const href="mailto:swapnilkharabe8@gmail.com?subject="+encodeURIComponent(subject+" — from "+name)+"&body="+encodeURIComponent(body);window.location.href=href;toast("Your email draft is ready");});
+const contactForm=$("#contactForm");
+if(contactForm){
+  const contactStatus=$("#formStatus");
+  const contactFallback=$("#formFallback");
+  const sendButton=contactForm.querySelector('button[type="submit"]');
+  const sendLabel=contactForm.querySelector(".button-label");
+  contactForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    contactStatus.textContent="";
+    contactStatus.className="form-status";
+    contactFallback.hidden=true;
+    if(!contactForm.checkValidity()){contactForm.reportValidity();return;}
+    const payload={
+      name:$("#contactName").value.trim(),
+      email:$("#contactEmail").value.trim(),
+      topic:$("#contactTopic").value,
+      message:$("#contactMessage").value.trim(),
+      website:$("#contactWebsite").value
+    };
+    if(payload.message.length<10||payload.message.length>2000){
+      contactStatus.textContent="Please enter a message between 10 and 2,000 characters.";
+      contactStatus.classList.add("is-error");
+      return;
+    }
+    sendButton.disabled=true;
+    sendButton.setAttribute("aria-busy","true");
+    sendButton.classList.add("is-sending");
+    sendLabel.textContent="Sending…";
+    try{
+      const response=await fetch("/api/contact",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify(payload)
+      });
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok||!result.ok)throw new Error(result.error||"Unable to send your message right now.");
+      contactStatus.textContent="Thanks — your message has been sent. I’ll get back to you soon.";
+      contactStatus.classList.add("is-success");
+      contactForm.reset();
+    }catch(error){
+      contactStatus.textContent="Your message could not be sent. Please try again or use the direct email link below.";
+      contactStatus.classList.add("is-error");
+      contactFallback.hidden=false;
+    }finally{
+      sendButton.disabled=false;
+      sendButton.removeAttribute("aria-busy");
+      sendButton.classList.remove("is-sending");
+      sendLabel.textContent="Send message";
+    }
+  });
+}
 
 const commandDialog=$("#commandDialog"),commandSearch=$("#commandSearch"),commandResults=$("#commandResults");
 const commandItems=[

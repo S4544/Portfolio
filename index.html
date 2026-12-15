@@ -274,12 +274,31 @@
         </div>
         <form class="contact-form" id="contactForm">
           <div class="form-top"><span>START A CONVERSATION</span><span>FORM / 01</span></div>
-          <label for="contactName">Your name</label><input id="contactName" name="name" type="text" placeholder="How should I address you?" required maxlength="80">
-          <label for="contactEmail">Your email</label><input id="contactEmail" name="email" type="email" placeholder="you@company.com" required maxlength="120">
-          <label for="contactSubject">What is this about?</label><select id="contactSubject" name="subject"><option>Software engineering opportunity</option><option>Project collaboration</option><option>Freelance / product work</option><option>Something else</option></select>
-          <label for="contactMessage">Message</label><textarea id="contactMessage" name="message" rows="4" placeholder="Tell me a little about it…" required maxlength="2000"></textarea>
-          <button class="button button-primary send-button" type="submit">Prepare email <span>↗</span></button>
-          <p class="form-note">This opens your email app with the message ready to send.</p>
+          <label for="contactName">Your name</label>
+          <input id="contactName" name="name" type="text" placeholder="How should I address you?" required maxlength="80" autocomplete="name">
+          <label for="contactEmail">Your email</label>
+          <input id="contactEmail" name="email" type="email" placeholder="you@company.com" required maxlength="254" autocomplete="email">
+          <label for="contactTopic">What is this about?</label>
+          <select id="contactTopic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option>Software engineering opportunity</option>
+            <option>Project collaboration</option>
+            <option>Freelance / product work</option>
+            <option>Something else</option>
+          </select>
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" rows="4" placeholder="Tell me a little about it…" required minlength="10" maxlength="2000"></textarea>
+          <div class="contact-honeypot" aria-hidden="true">
+            <label for="contactWebsite">Leave this field empty</label>
+            <input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="button button-primary send-button" type="submit">
+            <span class="button-spinner" aria-hidden="true"></span>
+            <span class="button-label">Send message</span><span class="button-arrow">↗</span>
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <a class="form-fallback" id="formFallback" href="mailto:swapnilkharabe8@gmail.com" hidden>Email me directly</a>
+          <p class="form-note">Your message is sent securely. Your email address is used only to reply.</p>
         </form>
       </div>
     </section>

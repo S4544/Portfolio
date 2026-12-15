@@ -40,3 +40,16 @@ This repository is connected to Vercel. Pushes to `main` are automatically deplo
 - GitHub profile: https://github.com/S4544
 
 © Swapnil Kharabe.
+
+
+## Contact form configuration (Vercel)
+
+The contact form posts to the same-origin Vercel function at `/api/contact` and sends mail with Resend. Add these Environment Variables to the Vercel project for **Production, Preview and Development** as appropriate:
+
+- `RESEND_API_KEY` — a Resend API key with permission to send email.
+- `CONTACT_TO_EMAIL` — the inbox that should receive portfolio enquiries.
+- `RESEND_FROM_EMAIL` — optional sender identity, for example `Swapnil Portfolio <hello@your-verified-domain.com>`. If omitted, the function uses Resend's test sender; a verified sending domain is recommended for production.
+
+After setting the variables, redeploy the project. Do not add these secrets to client-side files or commit them to GitHub.
+
+The endpoint validates all fields, silently discards submissions that fill the hidden honeypot and applies an instance-local limit of three submissions per IP per ten minutes. On Vercel's serverless runtime, this in-memory limit is per warm function instance; use a shared store such as Upstash Redis for a strict cross-instance limit.

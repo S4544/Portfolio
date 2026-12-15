@@ -28,3 +28,16 @@
 .project-visual.screenshot-visual .art-label{position:absolute;z-index:2;top:16px;left:17px;pointer-events:none;}
 .project-visual.screenshot-visual:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 28%);}
 @media(max-width:720px){.project-visual.screenshot-visual{min-height:250px;}}
+
+/* Contact form feedback and anti-spam field */
+.contact-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;}
+.form-status{display:none;margin:12px 0 0;font-size:11px;line-height:1.6;}
+.form-status.is-success,.form-status.is-error{display:block;}
+.form-status.is-success{color:var(--accent);}
+.form-status.is-error{color:#f0a19a;}
+.form-fallback{display:inline-block;margin-top:6px;color:var(--accent);font-size:11px;text-decoration:underline;}
+.send-button:disabled{opacity:.72;cursor:wait;}
+.button-spinner{display:none;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:contact-spin .7s linear infinite;}
+.send-button.is-sending .button-spinner{display:inline-block;}
+.send-button.is-sending .button-arrow{display:none;}
+@keyframes contact-spin{to{transform:rotate(360deg);}}
