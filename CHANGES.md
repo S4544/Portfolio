@@ -48,3 +48,15 @@ Secrets must remain in Vercel environment settings, never in client-side code or
 - Final mobile Lighthouse scores on the production alias: Performance 99, Accessibility 96, Best Practices 96, SEO 100. All four exceed the requested 90 threshold. Remaining sub-audits: some existing muted text does not reach a 4.5:1 contrast ratio, and the optional NearBites screenshot existence probe returns 404 while `assets/nearbites-app.jpg` is not yet supplied.
 - The initial Lighthouse baseline on a deployment-specific Vercel hostname measured Performance 99, Accessibility 96, Best Practices 100, SEO 66. That hostname carried `X-Robots-Tag: noindex`, so the baseline SEO score is not directly comparable with the final production-alias score.
 - Actual Resend delivery and LinkedIn Post Inspector preview were not verified: mail credentials are not configured in Vercel and the LinkedIn inspector requires an authenticated external session.
+
+
+## Recruiter-focused portfolio update
+
+- Project cards now expose live demos and public source repositories wherever available; NearBites is clearly identified as a team capstone with a private source repository.
+- Case-study results and project outcome lines now use qualitative descriptions rather than public TODO placeholders or unverified metrics.
+- The GitHub section surfaces the public BizFlow, Spark and CoursePortal repositories.
+- The Journey timeline includes the Easy2IT IT internship selection. Role, start date and responsibilities are intentionally not claimed until confirmed after onboarding.
+- The HTML résumé now features the same four projects as the portfolio: BizFlow, Spark, NearBites and CoursePortal.
+- Skill descriptions point to projects where the technology appears in the featured work; no percentage proficiency bars are used.
+
+YouTube channel links and timeline entries are intentionally not included.

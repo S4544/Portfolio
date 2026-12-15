@@ -12,14 +12,14 @@ https://portfolio-s4544s-projects.vercel.app/
 - Interactive terminal with working commands
 - Live GitHub profile/repository metrics fetched from the public GitHub API
 - Theme switcher, keyboard command palette, scroll progress and accessible mobile navigation
-- Contact form that prepares an email using the visitor's mail application
-- Printable résumé page with a Save as PDF action
+- Contact form that sends enquiries through a Vercel serverless function and Resend (requires Vercel environment variables)
+- Printable HTML résumé page with a browser Save as PDF action
 - Installable PWA shell with offline caching
 - GitHub Actions workflow for automatic deployment to GitHub Pages
 
 ## Tech
 
-HTML5, CSS3, vanilla JavaScript, Web App Manifest, Service Worker and GitHub Pages.
+HTML5, CSS3, vanilla JavaScript, Vercel Functions, Resend, Web App Manifest and Service Worker.
 
 ## Run locally
 
