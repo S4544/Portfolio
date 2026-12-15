@@ -127,7 +127,7 @@ function openProject(id,trigger){
   else dialog.setAttribute("open","");
   $("#dialogClose").focus();
 }
-$(".details-button").forEach(btn=>btn.addEventListener("click",()=>openProject(btn.dataset.project)));
+document.querySelectorAll(".details-button").forEach(btn=>btn.addEventListener("click",()=>openProject(btn.dataset.project)));
 $("#dialogClose").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
 dialog.addEventListener("cancel",e=>{e.preventDefault();dialog.close();});
