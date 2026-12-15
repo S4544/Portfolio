@@ -39,7 +39,7 @@ bizflow:{
   "Use integer paise for money calculations and require a human to approve AI-assisted changes."
  ],
  result:"A multi-tenant SaaS implementation with documented PostgreSQL row-level security and operational modules. // TODO(swapnil): verify current table, policy and test counts before publishing.",
- outcome:"TODO: add active testers, businesses onboarded or features shipped.",
+ outcome:"TODO(swapnil): add active testers, businesses onboarded or features shipped.",
  links:{repo:null,live:"https://bizflow-kappa-sable.vercel.app/"},
  screenshots:[{src:"./assets/bizflow-site.jpg",alt:"BizFlow business operations website with service workflow overview",width:800,height:450}]
 },
@@ -54,7 +54,7 @@ spark:{
   "Add rate limits, account lockout and photo validation around sensitive user actions."
  ],
  result:"A deployed web application with account, discovery and messaging routes. // TODO(swapnil): verify current production sign-in, matching and chat flows before publishing.",
- outcome:"TODO: add testers, successful matches or features shipped.",
+ outcome:"TODO(swapnil): add testers, successful matches or features shipped.",
  links:{repo:"https://github.com/S4544/spark-dating",live:"https://spark-dating-o2g1eyawa-s4544s-projects.vercel.app/"},
  screenshots:[{src:"./assets/spark-login.jpg",alt:"Spark dating app sign-in screen",width:320,height:200}]
 },
@@ -69,7 +69,7 @@ nearbites:{
   "Connect the student app to a shared backend alongside a separate React vendor dashboard."
  ],
  result:"A four-member academic capstone focused on local food discovery and vendor visibility. // TODO(swapnil): add verified demo, tester or feature counts.",
- outcome:"TODO: add student testers, vendors onboarded or features shipped.",
+ outcome:"TODO(swapnil): add student testers, vendors onboarded or features shipped.",
  links:{repo:null,live:null},
  screenshots:[]
 },
@@ -84,7 +84,7 @@ courseportal:{
   "Keep the implementation lightweight with standard HTML, CSS and JavaScript."
  ],
  result:"A live e-learning website with course discovery, instructor information and student sign-in UI. // TODO(swapnil): verify all linked course and sign-in routes.",
- outcome:"TODO: add courses listed, users/testers or features shipped.",
+ outcome:"TODO(swapnil): add courses listed, users/testers or features shipped.",
  links:{repo:"https://github.com/S4544/E-learnplatform",live:"https://s4544.github.io/E-learnplatform/"},
  screenshots:[{src:"./assets/courseportal-site.jpg",alt:"CoursePortal e-learning website showing course discovery and instructor information",width:1200,height:760}]
 }
