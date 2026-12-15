@@ -5,6 +5,16 @@ const $$=s=>Array.from(document.querySelectorAll(s));
 const toast=(message)=>{const el=$("#toast");if(!el)return;el.textContent=message;el.classList.add("show");clearTimeout(window.__skToast);window.__skToast=setTimeout(()=>el.classList.remove("show"),2300);};
 const safeText=(value)=>String(value||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const nearbitesOptionalImage=document.querySelector(".nearbites-screenshot");
+if(nearbitesOptionalImage){
+  const optionalSource=nearbitesOptionalImage.dataset.optionalSrc;
+  fetch(optionalSource,{method:"HEAD",cache:"no-store"}).then(response=>{
+    if(response.ok){
+      nearbitesOptionalImage.src=optionalSource;
+      nearbitesOptionalImage.hidden=false;
+    }
+  }).catch(()=>{});
+}
 $("#year").textContent=new Date().getFullYear();
 function updateClock(){const d=new Date();$("#localClock").textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(d);}
 updateClock();setInterval(updateClock,1000);
