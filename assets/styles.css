@@ -21,3 +21,10 @@
 @media print{body:before,.ambient,.reading-progress{display:none}}
 
 .project-screenshot{display:block;width:100%;height:100%;min-height:inherit;position:absolute;inset:0;object-fit:cover;object-position:top center;background:#111}.project-visual:has(.project-screenshot){min-height:300px}.project-featured .project-visual:has(.project-screenshot){min-height:350px}.project-screenshot[alt*="BizFlow"]{object-position:top center}@media(max-width:720px){.project-visual:has(.project-screenshot),.project-featured .project-visual:has(.project-screenshot){min-height:250px}}
+
+/* Captured product screenshots: keep these above all decorative artwork. */
+.project-visual.screenshot-visual{position:relative;isolation:isolate;overflow:hidden;display:block;}
+.project-visual.screenshot-visual .project-screenshot{display:block!important;position:absolute!important;z-index:1!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;object-position:center top!important;opacity:1!important;visibility:visible!important;}
+.project-visual.screenshot-visual .art-label{position:absolute;z-index:2;top:16px;left:17px;pointer-events:none;}
+.project-visual.screenshot-visual:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 28%);}
+@media(max-width:720px){.project-visual.screenshot-visual{min-height:250px;}}
