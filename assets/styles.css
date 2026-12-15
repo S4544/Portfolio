@@ -81,3 +81,17 @@
   .project-card{transform:none!important;transition:none!important;}
   .github-stats[aria-busy="true"] .github-stat:after{animation:none!important;background:rgba(255,255,255,.1);}
 }
+
+/* Compact repository index, kept in the existing dark / accent visual system. */
+.github-repos-wrap{padding-top:5px;padding-bottom:22px;}
+.github-repos-label{font:8px var(--mono);letter-spacing:1.2px;color:#8f9a8e;margin-bottom:10px;}
+.github-repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.github-repos a{min-width:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:13px 14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025);text-decoration:none;}
+.github-repos a:hover{border-color:rgba(181,243,106,.45);background:rgba(181,243,106,.04);}
+.github-repos b{font:500 12px var(--display);color:#eef2e9;}
+.github-repos span{grid-column:1;color:#9ca99b;font:8px var(--mono);}
+.github-repos i{grid-column:2;grid-row:1 / span 2;align-self:center;color:#b5f36a;font-style:normal;}
+.github-private-note{margin:9px 0 0;color:#899488;font:8px/1.6 var(--mono);}
+.project-bottom{justify-content:flex-start;flex-wrap:wrap;gap:14px;}
+.project-bottom .project-note{margin-left:auto;}
+@media(max-width:760px){.github-repos{grid-template-columns:1fr;}.github-repos a{grid-template-columns:1fr auto;}.github-private-note{font-size:7px;}}

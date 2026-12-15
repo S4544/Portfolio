@@ -38,9 +38,9 @@ bizflow:{
   "Enforce organization scoping and role permissions in server-side and database layers.",
   "Use integer paise for money calculations and require a human to approve AI-assisted changes."
  ],
- result:"A multi-tenant SaaS implementation with documented PostgreSQL row-level security and operational modules. // TODO(swapnil): verify current table, policy and test counts before publishing.",
- outcome:"TODO(swapnil): add active testers, businesses onboarded or features shipped.",
- links:{repo:null,live:"https://bizflow-kappa-sable.vercel.app/"},
+ result:"A business operations platform that organizes customers, work orders, staff activity, job evidence and financial workflows in one workspace.",
+ outcome:"Brings service operations and payment visibility into a connected workflow.",
+ links:{repo:"https://github.com/S4544/Bizflow",live:"https://bizflow-kappa-sable.vercel.app/"},
  screenshots:[{src:"./assets/bizflow-site.jpg",alt:"BizFlow business operations website with service workflow overview",width:800,height:450}]
 },
 spark:{
@@ -53,9 +53,9 @@ spark:{
   "Use location-aware discovery and matching to keep the main experience focused on nearby profiles.",
   "Add rate limits, account lockout and photo validation around sensitive user actions."
  ],
- result:"A deployed web application with account, discovery and messaging routes. // TODO(swapnil): verify current production sign-in, matching and chat flows before publishing.",
- outcome:"TODO(swapnil): add testers, successful matches or features shipped.",
- links:{repo:"https://github.com/S4544/spark-dating",live:"https://spark-dating-o2g1eyawa-s4544s-projects.vercel.app/"},
+ result:"A web application connecting account onboarding, location-aware discovery, matching and conversations.",
+ outcome:"Brings profile discovery and conversations into one location-aware experience.",
+ links:{repo:"https://github.com/S4544/spark-dating",live:"https://spark-dating-s4544s-projects.vercel.app/login"},
  screenshots:[{src:"./assets/spark-login.jpg",alt:"Spark dating app sign-in screen",width:320,height:200}]
 },
 nearbites:{
@@ -68,8 +68,8 @@ nearbites:{
   "Support configurable nearby discovery with distance filters rather than building a food-delivery workflow.",
   "Connect the student app to a shared backend alongside a separate React vendor dashboard."
  ],
- result:"A four-member academic capstone focused on local food discovery and vendor visibility. // TODO(swapnil): add verified demo, tester or feature counts.",
- outcome:"TODO(swapnil): add student testers, vendors onboarded or features shipped.",
+ result:"A four-member academic capstone with a native Java Android student application for nearby food and mess discovery, alongside a separate vendor-facing web experience.",
+ outcome:"Gives students an Android entry point for finding nearby food vendors and mess options.",
  links:{repo:null,live:null},
  screenshots:[]
 },
@@ -83,8 +83,8 @@ courseportal:{
   "Give instructor information a clear place in the site navigation.",
   "Keep the implementation lightweight with standard HTML, CSS and JavaScript."
  ],
- result:"A live e-learning website with course discovery, instructor information and student sign-in UI. // TODO(swapnil): verify all linked course and sign-in routes.",
- outcome:"TODO(swapnil): add courses listed, users/testers or features shipped.",
+ result:"A live e-learning interface with course discovery, instructor information and a student sign-in entry point.",
+ outcome:"Puts course discovery and instructor information in one learning portal.",
  links:{repo:"https://github.com/S4544/E-learnplatform",live:"https://s4544.github.io/E-learnplatform/"},
  screenshots:[{src:"./assets/courseportal-site.jpg",alt:"CoursePortal e-learning website showing course discovery and instructor information",width:1200,height:760}]
 }
@@ -174,7 +174,7 @@ const terminalInput=$("#terminalInput"),terminalResponse=$("#terminalResponse");
 const commands={
 help:"Available commands: about · projects · skills · contact · github · clear",
 about:"I'm Swapnil Kharabe — a Diploma Computer Engineering student and software developer based in Pune.",
-projects:"Featured work: BizFlow (business SaaS), Spark (full-stack social app), NearBites (Android capstone), SmartAttend (attendance prototype).",
+projects:"Featured work: BizFlow (business operations), Spark (location-aware social app), NearBites (Android capstone), CoursePortal (e-learning website).",
 skills:"JavaScript · TypeScript · React · Next.js · Node.js · Express · Java · Android · PostgreSQL · Supabase.",
 contact:"Email: swapnilkharabe8@gmail.com · LinkedIn: linkedin.com/in/swapnil-kharabe-70b8a0264",
 github:"Opening github.com/S4544 in a new tab."
@@ -218,7 +218,7 @@ function renderCertifications(){
     const title=document.createElement("b");
     title.textContent=cert.title;
     const detail=document.createElement("small");
-    detail.textContent=cert.detail+(validUrl?"":" · Verification URL TODO");
+    detail.textContent=cert.detail;
     copy.append(title,detail);
     card.append(icon,copy);
     if(validUrl){
