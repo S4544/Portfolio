@@ -4,6 +4,7 @@ const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 const toast=(message)=>{const el=$("#toast");if(!el)return;el.textContent=message;el.classList.add("show");clearTimeout(window.__skToast);window.__skToast=setTimeout(()=>el.classList.remove("show"),2300);};
 const safeText=(value)=>String(value||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("#year").textContent=new Date().getFullYear();
 function updateClock(){const d=new Date();$("#localClock").textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(d);}
 updateClock();setInterval(updateClock,1000);
@@ -147,7 +148,7 @@ let activeFilter="all";
 function filterProjects(){const q=projectSearch.value.trim().toLowerCase();let visible=0;projectCards.forEach(card=>{const categories=card.dataset.category.split(" ");const matchesFilter=activeFilter==="all"||categories.includes(activeFilter);const matchesQuery=!q||card.dataset.search.includes(q)||card.textContent.toLowerCase().includes(q);const show=matchesFilter&&matchesQuery;card.hidden=!show;if(show)visible++;});$("#noResults").hidden=visible>0;}
 filterButtons.forEach(btn=>btn.addEventListener("click",()=>{activeFilter=btn.dataset.filter;filterButtons.forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});filterProjects();}));
 projectSearch.addEventListener("input",filterProjects);
-if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){projectCards.forEach(card=>{card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform="perspective(900px) rotateX("+(-y*2.5)+"deg) rotateY("+(x*3)+"deg) translateY(-2px)";});card.addEventListener("pointerleave",()=>card.style.transform="");});}
+if(!reduceMotion&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){projectCards.forEach(card=>{card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform="perspective(900px) rotateX("+(-y*2.5)+"deg) rotateY("+(x*3)+"deg) translateY(-2px)";});card.addEventListener("pointerleave",()=>card.style.transform="");});}
 
 const skillData=[
 {name:"JavaScript",group:"frontend",detail:"Core language"},{name:"TypeScript",group:"frontend",detail:"Typed application code"},{name:"React",group:"frontend",detail:"Component-based UI"},{name:"Next.js",group:"frontend",detail:"Full-stack React framework"},{name:"HTML5",group:"frontend",detail:"Semantic interfaces"},{name:"CSS3",group:"frontend",detail:"Responsive styling"},{name:"Tailwind CSS",group:"frontend",detail:"Utility-first UI"},
@@ -172,7 +173,7 @@ function runCommand(raw){const cmd=raw.trim().toLowerCase();if(!cmd)return;if(cm
 terminalInput.addEventListener("keydown",e=>{if(e.key==="Enter"){runCommand(terminalInput.value);terminalInput.value="";}});
 $("#terminalClear").addEventListener("click",()=>runCommand("clear"));
 $$(".inline-command[data-command]").forEach(b=>b.addEventListener("click",()=>runCommand(b.dataset.command)));
-terminalResponse.addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(b){document.getElementById(b.dataset.jump).scrollIntoView({behavior:"smooth"});}});
+terminalResponse.addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(b){document.getElementById(b.dataset.jump).scrollIntoView({behavior:reduceMotion?"auto":"smooth"});}});
 
 const certificationData=[
   {

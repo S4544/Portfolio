@@ -67,3 +67,17 @@
 .project-outcome{margin:0 0 15px!important;padding-left:10px;border-left:2px solid var(--accent);color:var(--soft)!important;font:9px/1.65 var(--mono)!important;max-width:100%!important;}
 .availability-copy{display:inline-block;max-width:320px;line-height:1.35;}
 @media(max-width:720px){.availability{max-width:158px;white-space:normal;align-items:flex-start;line-height:1.25;font-size:7px;}.availability-copy{max-width:137px;}}
+
+/* Honor operating-system reduced-motion preferences. */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important;}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .ambient,.orbit,.orbit-node,.stack-orbit,.cursor-block,.pulse-dot{animation:none!important;}
+  .project-card{transform:none!important;transition:none!important;}
+  .github-stats[aria-busy="true"] .github-stat:after{animation:none!important;background:rgba(255,255,255,.1);}
+}
