@@ -174,6 +174,53 @@ $("#terminalClear").addEventListener("click",()=>runCommand("clear"));
 $$(".inline-command[data-command]").forEach(b=>b.addEventListener("click",()=>runCommand(b.dataset.command)));
 terminalResponse.addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(b){document.getElementById(b.dataset.jump).scrollIntoView({behavior:"smooth"});}});
 
+const certificationData=[
+  {
+    title:"Responsible AI for Developers",
+    detail:"Fairness & Bias · Google · Oct 2026",
+    verifyUrl:null // TODO(swapnil): add the direct Google credential verification URL.
+  },
+  {
+    title:"MLOps with Agent Platform",
+    detail:"Model Evaluation · Google · Oct 2026",
+    verifyUrl:null // TODO(swapnil): add the direct Google credential verification URL.
+  }
+];
+function renderCertifications(){
+  const container=$("#certificationList");
+  if(!container)return;
+  container.replaceChildren();
+  certificationData.forEach(cert=>{
+    const validUrl=typeof cert.verifyUrl==="string"&&/^https?:\/\//i.test(cert.verifyUrl);
+    const card=document.createElement(validUrl?"a":"div");
+    card.className="cert-card";
+    if(validUrl){
+      card.href=cert.verifyUrl;
+      card.target="_blank";
+      card.rel="noopener noreferrer";
+      card.setAttribute("aria-label","Verify "+cert.title+" in a new tab");
+    }
+    const icon=document.createElement("span");
+    icon.className="cert-icon";
+    icon.textContent="G";
+    const copy=document.createElement("div");
+    const title=document.createElement("b");
+    title.textContent=cert.title;
+    const detail=document.createElement("small");
+    detail.textContent=cert.detail+(validUrl?"":" · Verification URL TODO");
+    copy.append(title,detail);
+    card.append(icon,copy);
+    if(validUrl){
+      const arrow=document.createElement("span");
+      arrow.className="cert-arrow";
+      arrow.textContent="↗";
+      card.appendChild(arrow);
+    }
+    container.appendChild(card);
+  });
+}
+renderCertifications();
+
 const GITHUB_CACHE_KEY="sk-github-stats-v1";
 const GITHUB_CACHE_TTL=60*60*1000;
 // Last verified baseline from the public GitHub profile; update as the profile grows.
