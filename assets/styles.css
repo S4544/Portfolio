@@ -41,3 +41,9 @@
 .send-button.is-sending .button-spinner{display:inline-block;}
 .send-button.is-sending .button-arrow{display:none;}
 @keyframes contact-spin{to{transform:rotate(360deg);}}
+
+/* GitHub profile statistics loading shimmer */
+.github-stats[aria-busy="true"] .github-stat{position:relative;min-width:58px;min-height:42px;}
+.github-stats[aria-busy="true"] .github-stat>*{visibility:hidden;}
+.github-stats[aria-busy="true"] .github-stat:after{content:"";position:absolute;left:0;top:4px;width:100%;height:26px;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.05) 20%,rgba(255,255,255,.16) 48%,rgba(255,255,255,.05) 76%);background-size:220% 100%;animation:github-shimmer 1.25s ease-in-out infinite;}
+@keyframes github-shimmer{to{background-position:-220% 0;}}

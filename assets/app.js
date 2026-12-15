@@ -59,7 +59,53 @@ $("#terminalClear").addEventListener("click",()=>runCommand("clear"));
 $$(".inline-command[data-command]").forEach(b=>b.addEventListener("click",()=>runCommand(b.dataset.command)));
 terminalResponse.addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(b){document.getElementById(b.dataset.jump).scrollIntoView({behavior:"smooth"});}});
 
-async function loadGithub(){const status=$("#githubStatus");try{const r=await fetch("https://api.github.com/users/S4544",{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw new Error("GitHub profile unavailable");const p=await r.json();$("#repoCount").textContent=Number(p.public_repos||0).toLocaleString("en-IN");$("#followerCount").textContent=Number(p.followers||0).toLocaleString("en-IN");$("#followingCount").textContent=Number(p.following||0).toLocaleString("en-IN");status.textContent="Profile data refreshed · "+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});}catch(err){status.textContent="Live stats are temporarily unavailable. Browse the GitHub profile directly.";}}
+const GITHUB_CACHE_KEY="sk-github-stats-v1";
+const GITHUB_CACHE_TTL=60*60*1000;
+// Last verified baseline from the public GitHub profile; update as the profile grows.
+const GITHUB_FALLBACK={repos:19,followers:0,following:0}; // TODO(swapnil): refresh baseline stats occasionally.
+function renderGithubStats(data,source){
+  $("#repoCount").textContent=Number(data.repos).toLocaleString("en-IN");
+  $("#followerCount").textContent=Number(data.followers).toLocaleString("en-IN");
+  $("#followingCount").textContent=Number(data.following).toLocaleString("en-IN");
+  const stats=$("#githubStats");
+  stats.setAttribute("aria-busy","false");
+  stats.dataset.statsSource=source;
+}
+function readGithubCache(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(GITHUB_CACHE_KEY)||"null");
+    if(!saved||!saved.data||Date.now()-saved.savedAt>GITHUB_CACHE_TTL)return null;
+    const values=saved.data;
+    if(!["repos","followers","following"].every(key=>Number.isFinite(values[key])&&values[key]>=0))return null;
+    return values;
+  }catch(error){return null;}
+}
+async function loadGithub(){
+  const cached=readGithubCache();
+  if(cached)renderGithubStats(cached,"cache");
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),5000);
+  try{
+    const response=await fetch("https://api.github.com/users/S4544",{
+      headers:{Accept:"application/vnd.github+json"},
+      signal:controller.signal
+    });
+    if(!response.ok)throw new Error("GitHub profile unavailable");
+    const profile=await response.json();
+    const data={
+      repos:Number(profile.public_repos),
+      followers:Number(profile.followers),
+      following:Number(profile.following)
+    };
+    if(!Object.values(data).every(value=>Number.isFinite(value)&&value>=0))throw new Error("Invalid GitHub profile response");
+    renderGithubStats(data,"live");
+    try{localStorage.setItem(GITHUB_CACHE_KEY,JSON.stringify({data,savedAt:Date.now()}));}catch(error){}
+  }catch(error){
+    if(!cached)renderGithubStats(GITHUB_FALLBACK,"fallback");
+  }finally{
+    clearTimeout(timeout);
+  }
+}
 loadGithub();
 
 $("#copyEmail").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("swapnilkharabe8@gmail.com");toast("Email address copied");}catch(e){window.location.href="mailto:swapnilkharabe8@gmail.com";}});
