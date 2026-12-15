@@ -78,6 +78,10 @@ courseportal:{
  screenshots:[{src:"./assets/courseportal-site.jpg",alt:"CoursePortal e-learning website showing course discovery and instructor information",width:1200,height:760}]
 }
 };
+Object.entries(projectData).forEach(([id,project])=>{
+  const outcome=document.querySelector('[data-outcome-for="'+id+'"]');
+  if(outcome&&project.outcome)outcome.textContent="Outcome: "+project.outcome;
+});
 const dialog=$("#projectDialog");
 let lastProjectTrigger=null;
 function addDialogLink(container,label,url){
